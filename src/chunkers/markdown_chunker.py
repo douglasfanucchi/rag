@@ -29,7 +29,7 @@ class MarkdownChunker:
             for m in lines_match
         ]
         self._chunks = self._get_chunks(
-            self._tree,
+            self._tree.children,
             1,
             0,
             len(self._text)
@@ -85,7 +85,7 @@ class MarkdownChunker:
             chunk_end = section
         if chunk_end.bound[1] - chunk_start.bound[0] > self.max_chunk_size:
             start_index = chunk_start.position_on_tree
-            end_index = chunk_end.position_on_tree
+            end_index = len(nodes) - 1
             chunks.extend(
                 self._get_chunks(
                     nodes[start_index:end_index],
