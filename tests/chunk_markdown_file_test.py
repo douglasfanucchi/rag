@@ -168,3 +168,29 @@ class TestChunkMarkdownFile:
         assert chunker.chunks[2].start == 313
         assert chunker.chunks[2].end == 500
         assert chunker.chunks[2].size == 187
+
+    def test_should_not_split_subsection_when_it_is_not_needed(
+        self,
+        tmp_path: Path
+    ):
+        file = tmp_path / "file.md"
+        file.write_text(dedent(
+            """
+            # Title
+
+            ## Subsection
+
+            A simple text for our subsection just to have stuff to test.
+            Lorem ipsum dolor sit amet.
+            """
+        ).strip())
+
+        chunker = MarkdownChunker(file, 105)
+
+        assert len(chunker.chunks) == 2
+        assert chunker.chunks[0].start == 0
+        assert chunker.chunks[0].end == 9
+        assert chunker.chunks[0].size == 9
+        assert chunker.chunks[1].start == 9
+        assert chunker.chunks[1].end == 112
+        assert chunker.chunks[1].size == 103
