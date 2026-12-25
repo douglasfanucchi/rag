@@ -19,6 +19,7 @@ class TestChunkPythonFile:
 
         assert isinstance(chunker.chunks[0], Chunk)
         assert len(chunker.chunks) == 1
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 48
         assert chunker.chunks[0].size == 48
@@ -38,6 +39,7 @@ class TestChunkPythonFile:
         chunker = PythonChunker(file, 500)
 
         assert len(chunker.chunks) == 1
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 114
         assert chunker.chunks[0].size == 114
@@ -55,6 +57,7 @@ class TestChunkPythonFile:
         chunker = PythonChunker(file, 100)
 
         assert len(chunker.chunks) == 1
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 62
         assert chunker.chunks[0].size == 62
@@ -74,9 +77,11 @@ class TestChunkPythonFile:
         chunker = PythonChunker(file, 55)
 
         assert len(chunker.chunks) == 2
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 50
         assert chunker.chunks[0].size == 50
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 50
         assert chunker.chunks[1].end == 103
         assert chunker.chunks[1].size == 53
@@ -96,6 +101,7 @@ class TestChunkPythonFile:
         chunker = PythonChunker(file, 103)
 
         assert len(chunker.chunks) == 1
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 103
         assert chunker.chunks[0].size == 103
@@ -118,9 +124,11 @@ class TestChunkPythonFile:
         chunker = PythonChunker(file, 105)
 
         assert len(chunker.chunks) == 2
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 105
         assert chunker.chunks[0].size == 105
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 105
         assert chunker.chunks[1].end == 159
         assert chunker.chunks[1].size == 54
@@ -159,9 +167,11 @@ class TestChunkPythonFile:
         chunker = PythonChunker(file, 500)
 
         assert len(chunker.chunks) == 2
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 485
         assert chunker.chunks[0].size == 485
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 485
         assert chunker.chunks[1].end == 791
         assert chunker.chunks[1].size == 306
@@ -185,9 +195,11 @@ class TestChunkPythonFile:
         print(code[chunker.chunks[1].start:chunker.chunks[1].end])
 
         assert len(chunker.chunks) == 2
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 30
         assert chunker.chunks[0].size == 30
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 30
         assert chunker.chunks[1].end == 45
         assert chunker.chunks[1].size == 15
@@ -208,12 +220,15 @@ class TestChunkPythonFile:
         chunker = PythonChunker(file, 45)
 
         assert len(chunker.chunks) == 3
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 22
         assert chunker.chunks[0].size == 22
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 22
         assert chunker.chunks[1].end == 54
         assert chunker.chunks[1].size == 32
+        assert chunker.chunks[2].file == str(file)
         assert chunker.chunks[2].start == 54
         assert chunker.chunks[2].end == 70
         assert chunker.chunks[2].size == 16

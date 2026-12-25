@@ -16,6 +16,7 @@ class PythonChunker:
 		self._max_chunk_size = max_chunk_size
 		self._string = file.read_text()
 		self._root = parse(self._string).body
+		self.file = file
 		self._start_line_offsets: list[int] = [0] + [
 			m.end()
 			for m in finditer("\n", self._string)
@@ -78,7 +79,11 @@ class PythonChunker:
 		while i < len(bounds):
 			if bounds[i][1] - bounds[i][0] > self._max_chunk_size:
 				if current_start is not None:
-					chunks.append(Chunk(current_start, bounds[i][0]))
+					chunks.append(Chunk(
+						current_start,
+                        bounds[i][0],
+                        str(self.file)
+                    ))
 				if isinstance(
 					nodes[i],
 					(FunctionDef, ClassDef, AsyncFunctionDef)
@@ -98,10 +103,18 @@ class PythonChunker:
 			if bounds[i][1] - current_start <= self._max_chunk_size:
 				i += 1
 				continue
-			chunks.append(Chunk(current_start, bounds[i][0]))
+			chunks.append(Chunk(
+				current_start,
+                bounds[i][0],
+                str(self.file)
+            ))
 			current_start = bounds[i][0]
 		if current_start is not None:
-			chunks.append(Chunk(current_start, end))
+			chunks.append(Chunk(
+				current_start,
+                end,
+                str(self.file)
+            ))
 		return chunks
 
 	def _split_lines(self, bound: Bound) -> list[Chunk]:
@@ -115,17 +128,23 @@ class PythonChunker:
 		for start, end in zip(lines[0:-1], lines[1:]):
 			if end - start > self._max_chunk_size:
 				if chunk_start is not None:
-					chunks.append(Chunk(chunk_start, start))
+					chunks.append(Chunk(
+						chunk_start,
+                        start,
+                        str(self.file)
+                    ))
 				total_chunks = (end - start) // self._max_chunk_size
 				for i in range(total_chunks):
 					chunks.append(Chunk(
 						start + i * self._max_chunk_size,
-						start + (i + 1) * self._max_chunk_size
+						start + (i + 1) * self._max_chunk_size,
+						str(self.file)
 					))
 				if (end - start) % self._max_chunk_size:
 					chunks.append(Chunk(
 						chunks[-1].end,
-						chunks[-1].end + (end - start) % self._max_chunk_size
+						chunks[-1].end + (end - start) % self._max_chunk_size,
+						str(self.file)
 					))
 				chunk_start = None
 				continue
@@ -133,8 +152,16 @@ class PythonChunker:
 				chunk_start = start
 			if end - chunk_start <= self._max_chunk_size:
 				continue
-			chunks.append(Chunk(chunk_start, start))
+			chunks.append(Chunk(
+				chunk_start,
+                start,
+                str(self.file)
+            ))
 			chunk_start = start
 		if chunk_start is not None:
-			chunks.append(Chunk(chunk_start, end))
+			chunks.append(Chunk(
+				chunk_start,
+                end,
+                str(self.file)
+            ))
 		return chunks

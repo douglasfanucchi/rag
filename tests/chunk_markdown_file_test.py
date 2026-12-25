@@ -23,6 +23,7 @@ class TestChunkMarkdownFile:
         assert start == 0
         assert end == 54
         assert size == 54
+        assert chunker.chunks[0].file == str(file)
         assert file.read_text()[start:end] == dedent("""
         # Title
         This is a simple section from a markdown file.
@@ -46,9 +47,11 @@ class TestChunkMarkdownFile:
         chunker = MarkdownChunker(file, 70)
 
         assert len(chunker.chunks) == 2
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 56
         assert chunker.chunks[0].size == 56
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 56
         assert chunker.chunks[1].end == 116
         assert chunker.chunks[1].size == 60
@@ -71,6 +74,7 @@ class TestChunkMarkdownFile:
         chunker = MarkdownChunker(file, 120)
 
         assert len(chunker.chunks) == 1
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 116
         assert chunker.chunks[0].size == 116
@@ -97,12 +101,15 @@ class TestChunkMarkdownFile:
             chunker = MarkdownChunker(file, 120)
 
             assert len(chunker.chunks) == 3
+            assert chunker.chunks[0].file == str(file)
             assert chunker.chunks[0].start == 0
             assert chunker.chunks[0].end == 119
             assert chunker.chunks[0].size == 119
+            assert chunker.chunks[1].file == str(file)
             assert chunker.chunks[1].start == 119
             assert chunker.chunks[1].end == 160
             assert chunker.chunks[1].size == 41
+            assert chunker.chunks[2].file == str(file)
             assert chunker.chunks[2].start == 160
             assert chunker.chunks[2].end == 195
             assert chunker.chunks[2].size == 35
@@ -122,15 +129,19 @@ class TestChunkMarkdownFile:
         chunker = MarkdownChunker(file, 7)
 
         assert len(chunker.chunks) == 4
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 6
         assert chunker.chunks[0].size == 6
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 6
         assert chunker.chunks[1].end == 13
         assert chunker.chunks[1].size == 7
+        assert chunker.chunks[2].file == str(file)
         assert chunker.chunks[2].start == 13
         assert chunker.chunks[2].end == 19
         assert chunker.chunks[2].size == 6
+        assert chunker.chunks[3].file == str(file)
         assert chunker.chunks[3].start == 19
         assert chunker.chunks[3].end == 25
         assert chunker.chunks[3].size == 6
@@ -159,12 +170,15 @@ class TestChunkMarkdownFile:
         chunker = MarkdownChunker(file, 200)
 
         assert len(chunker.chunks) == 3
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 124
         assert chunker.chunks[0].size == 124
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 124
         assert chunker.chunks[1].end == 313
         assert chunker.chunks[1].size == 189
+        assert chunker.chunks[2].file == str(file)
         assert chunker.chunks[2].start == 313
         assert chunker.chunks[2].end == 500
         assert chunker.chunks[2].size == 187
@@ -188,9 +202,11 @@ class TestChunkMarkdownFile:
         chunker = MarkdownChunker(file, 105)
 
         assert len(chunker.chunks) == 2
+        assert chunker.chunks[0].file == str(file)
         assert chunker.chunks[0].start == 0
         assert chunker.chunks[0].end == 9
         assert chunker.chunks[0].size == 9
+        assert chunker.chunks[1].file == str(file)
         assert chunker.chunks[1].start == 9
         assert chunker.chunks[1].end == 112
         assert chunker.chunks[1].size == 103

@@ -78,7 +78,11 @@ class MarkdownChunker:
                 chunk_end = section
                 continue
             if section.bound[1] - chunk_start.bound[0] > self.max_chunk_size:
-                chunks.append(Chunk(chunk_start.bound[0], chunk_end.bound[1]))
+                chunks.append(Chunk(
+                    chunk_start.bound[0],
+                    chunk_end.bound[1],
+                    str(self.file)
+                ))
                 chunk_start = section
                 chunk_end = section
                 continue
@@ -95,7 +99,11 @@ class MarkdownChunker:
                 )
             )
         else:
-            chunks.append(Chunk(chunk_start.bound[0], chunk_end.bound[1]))
+            chunks.append(Chunk(
+                chunk_start.bound[0],
+                chunk_end.bound[1],
+                str(self.file)
+            ))
         return chunks
 
     def _get_sections(
@@ -146,7 +154,11 @@ class MarkdownChunker:
                 simple_chunk_end = simple_chunk_start + line_len
                 continue
             if chunk_size + line_len > self.max_chunk_size:
-                chunks.append(Chunk(simple_chunk_start, simple_chunk_end))
+                chunks.append(Chunk(
+                    simple_chunk_start,
+                    simple_chunk_end,
+                    str(self.file
+                )))
                 simple_chunk_start = simple_chunk_end
                 simple_chunk_end = simple_chunk_start + line_len
                 continue
@@ -156,7 +168,11 @@ class MarkdownChunker:
             chunk_str = subtext[simple_chunk_start:simple_chunk_end]
             chunks.extend(self._chunk_line(chunk_str, simple_chunk_start))
         else:
-            chunks.append(Chunk(simple_chunk_start, simple_chunk_end))
+            chunks.append(Chunk(
+                simple_chunk_start,
+                simple_chunk_end,
+                str(self.file
+            )))
         return chunks
 
     def _chunk_line(self, line: str, start: int) -> list[Chunk]:
@@ -169,7 +185,8 @@ class MarkdownChunker:
         for word in words:
             chunks.append(Chunk(
                 start,
-                start + len(word)
+                start + len(word),
+                str(self.file)
             ))
             start += len(word)
         return chunks
