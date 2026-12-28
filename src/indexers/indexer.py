@@ -13,10 +13,12 @@ class CorpusItem:
     start: int
     end: int
 
+
 @dataclass
 class Score:
     doc_id: int
     score: float
+
 
 @dataclass
 class AbstractIndexer(ABC):

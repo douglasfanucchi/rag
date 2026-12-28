@@ -17,7 +17,7 @@ class MarkdownChunker:
     file: Path
     max_chunk_size: int
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         self._text = self.file.read_text()
         tokens = MarkdownIt("commonmark").parse(
             self._text
@@ -119,7 +119,7 @@ class MarkdownChunker:
             }
             for i, node in enumerate(section_nodes)
             if node.type == "heading" and int(node.tag[1:]) == level
-        ] + [ {"node_index": -1, "offset": end_offset} ]
+        ] + [{"node_index": -1, "offset": end_offset}]
 
         return [
            MarkdownSection(
@@ -157,8 +157,8 @@ class MarkdownChunker:
                 chunks.append(Chunk(
                     simple_chunk_start,
                     simple_chunk_end,
-                    str(self.file
-                )))
+                    str(self.file)
+                ))
                 simple_chunk_start = simple_chunk_end
                 simple_chunk_end = simple_chunk_start + line_len
                 continue
@@ -171,8 +171,8 @@ class MarkdownChunker:
             chunks.append(Chunk(
                 simple_chunk_start,
                 simple_chunk_end,
-                str(self.file
-            )))
+                str(self.file)
+            ))
         return chunks
 
     def _chunk_line(self, line: str, start: int) -> list[Chunk]:

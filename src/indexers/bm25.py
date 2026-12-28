@@ -3,6 +3,7 @@ from typing import Any
 from .indexer import AbstractIndexer, Score, CorpusItem
 from dataclasses import asdict
 
+
 class BM25Indexer(AbstractIndexer):
     def _tokenize(self) -> Any:
         tokens = tokenize([

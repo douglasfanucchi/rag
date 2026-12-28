@@ -1,5 +1,4 @@
 from sentence_transformers import SentenceTransformer
-from dataclasses import dataclass
 from .indexer import AbstractIndexer, Score, CorpusItem
 import numpy as np
 from typing import Any
