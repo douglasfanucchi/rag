@@ -30,7 +30,7 @@ class BM25Indexer(AbstractIndexer):
             for i, doc_id in enumerate(documents[0])
         ]
 
-    def _get_corpus_items(self) -> list[CorpusItem]:
+    def _get_sources(self) -> list[CorpusItem]:
         retriever = BM25.load(self.store_dir, load_corpus=True)
         corpus = retriever.corpus
         return [

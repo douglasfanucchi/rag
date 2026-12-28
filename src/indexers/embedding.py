@@ -37,7 +37,7 @@ class EmbeddingIndexer(AbstractIndexer):
             for doc_id, score in enumerate(scores)
         ]
 
-    def _get_corpus_items(self) -> list[CorpusItem]:
+    def _get_sources(self) -> list[CorpusItem]:
         items: list[dict] = []
         decoder = JSONDecoder()
         with open(f"{self.store_dir}/corpus.jsonl") as file:

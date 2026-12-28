@@ -54,7 +54,7 @@ class AbstractIndexer(ABC):
         self._save(tokens)
 
     def search(self, query: str, k: int) -> list[MinimalSource]:
-        corpus_items = self._get_corpus_items()
+        corpus_items = self._get_sources()
         scores = self._get_scores(query)
         sorted_scores = sorted(
             scores,
@@ -79,5 +79,5 @@ class AbstractIndexer(ABC):
         ...
 
     @abstractmethod
-    def _get_corpus_items(self) -> list[MinimalSource]:
+    def _get_sources(self) -> list[MinimalSource]:
         ...
