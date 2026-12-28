@@ -24,6 +24,9 @@ class AbstractIndexer(ABC):
     _corpus: list[CorpusItem] = field(default_factory=list)
     _doc_id: int = field(default=0)
 
+    def __post_init__(self) -> None:
+        ...
+
     def add_chunks(
         self,
         file: Path,
