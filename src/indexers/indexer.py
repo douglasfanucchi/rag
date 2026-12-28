@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from ..chunkers import Chunk
 from pathlib import Path
 from typing import Any
+from ..data_models import MinimalSource
 
 
 @dataclass
@@ -52,7 +53,7 @@ class AbstractIndexer(ABC):
         tokens = self._tokenize()
         self._save(tokens)
 
-    def search(self, query: str, k: int) -> list[CorpusItem]:
+    def search(self, query: str, k: int) -> list[MinimalSource]:
         corpus_items = self._get_corpus_items()
         scores = self._get_scores(query)
         sorted_scores = sorted(
@@ -78,5 +79,5 @@ class AbstractIndexer(ABC):
         ...
 
     @abstractmethod
-    def _get_corpus_items(self) -> list[CorpusItem]:
+    def _get_corpus_items(self) -> list[MinimalSource]:
         ...

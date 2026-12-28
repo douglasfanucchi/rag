@@ -3,6 +3,7 @@ from .indexer import AbstractIndexer, Score, CorpusItem
 import numpy as np
 from typing import Any
 from json import JSONDecoder
+from ..data_models import MinimalSource
 
 
 class EmbeddingIndexer(AbstractIndexer):
@@ -45,12 +46,10 @@ class EmbeddingIndexer(AbstractIndexer):
                     decoder.decode(line)
                 )
         return [
-            CorpusItem(
-                item["id"],
-                item["file"],
-                item["content"],
-                item["start"],
-                item["end"]
+            MinimalSource(
+                file_path=item["file"],
+                first_character_index=item["start"],
+                last_character_index=item["end"] - 1
             )
             for item in items
         ]
