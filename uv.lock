@@ -634,6 +634,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "bm25s" },
     { name = "markdown-it-py" },
+    { name = "pydantic" },
     { name = "sentence-transformers" },
 ]
 
@@ -646,6 +647,7 @@ dev = [
 requires-dist = [
     { name = "bm25s", specifier = ">=0.3.17" },
     { name = "markdown-it-py", specifier = ">=4.4.0" },
+    { name = "pydantic", specifier = ">=2.14.4" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
 ]
 
