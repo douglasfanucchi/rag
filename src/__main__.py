@@ -42,11 +42,7 @@ class Program:
         print("Corpus was indexed.")
 
     def search(self, query: str, k: int = 5) -> None:
-        dense_results = self._dense_indexer.search(query, k)
-        sparse_results = self._sparse_indexer.search(query, k)
-        reranker = Rerank(dense_results, sparse_results)
-        reranker.compute()
-        results = reranker.get_results()
+        results = self._retrieve_minimal_sources(query, k)
         for result in results:
             start = result.first_character_index
             end = result.last_character_index
