@@ -14,10 +14,11 @@ class EmbeddingIndexer(AbstractIndexer):
         )
 
     def _tokenize(self) -> Any:
-        tokens = self._model.encode([
-            item.content
-            for item in self._corpus
-        ])
+        tokens = self._model.encode(
+            [item.content for item in self._corpus],
+            batch_size=32,
+            show_progress_bar=True
+        )
         return tokens
 
     def _save(self, tokens: Any) -> None:
