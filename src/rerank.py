@@ -23,7 +23,7 @@ class Rerank:
                 self.second_results
             )
             first_score = np.float32(1 / (self._k + position + 1))
-            second_score = 0
+            second_score = np.float32(0)
             if matching_position:
                 second_score = np.float32(1 / (self._k + matching_position))
             final_score = first_score + second_score
