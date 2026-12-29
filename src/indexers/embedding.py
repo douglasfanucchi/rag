@@ -9,9 +9,15 @@ from ..data_models import MinimalSource
 class EmbeddingIndexer(AbstractIndexer):
     def __post_init__(self) -> None:
         super().__post_init__()
-        self._model = SentenceTransformer(
-            "sentence-transformers/all-MiniLM-L6-v2"
-        )
+        model_name = "sentence-transformers/all-MiniLM-L6-v2"
+        try:
+            self._model = SentenceTransformer(
+                model_name,
+                local_files_only=True
+            )
+        except OSError:
+            # Not cached yet: download it once.
+            self._model = SentenceTransformer(model_name)
 
     def _tokenize(self) -> Any:
         tokens = self._model.encode(
