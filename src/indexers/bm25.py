@@ -1,6 +1,6 @@
 from bm25s import tokenize, BM25
 from typing import Any
-from .indexer import AbstractIndexer, Score, CorpusItem
+from .indexer import AbstractIndexer, Score
 from dataclasses import asdict
 from ..data_models import MinimalSource
 
@@ -30,7 +30,7 @@ class BM25Indexer(AbstractIndexer):
             for i, doc_id in enumerate(documents[0])
         ]
 
-    def _get_sources(self) -> list[CorpusItem]:
+    def _get_sources(self) -> list[MinimalSource]:
         retriever = BM25.load(self.store_dir, load_corpus=True)
         corpus = retriever.corpus
         return [
