@@ -10,5 +10,5 @@ class MinimalSource(BaseModel):
         return (
             value.file_path == self.file_path and
             value.first_character_index == self.first_character_index and
-            value.first_character_index == self.last_character_index
+            value.last_character_index == self.last_character_index
         )
