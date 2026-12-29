@@ -8,6 +8,7 @@ dependencies = [
     "markdown-it-py>=4.4.0",
     "pydantic>=2.14.4",
     "sentence-transformers>=6.3.0",
+    "tqdm>=4.70.2",
 ]
 
 [dependency-groups]

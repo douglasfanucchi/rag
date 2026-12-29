@@ -649,6 +649,7 @@ dependencies = [
     { name = "markdown-it-py" },
     { name = "pydantic" },
     { name = "sentence-transformers" },
+    { name = "tqdm" },
 ]
 
 [package.dev-dependencies]
@@ -663,6 +664,7 @@ requires-dist = [
     { name = "markdown-it-py", specifier = ">=4.4.0" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
+    { name = "tqdm", specifier = ">=4.70.2" },
 ]
 
 [package.metadata.requires-dev]
