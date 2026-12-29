@@ -97,6 +97,52 @@ class Program:
             )
         print("Finished")
 
+    def evaluate(
+        self,
+        student_search_results_path: str,
+        dataset_path: str
+    ) -> None:
+        try:
+            student_search_results: StudentSearchResults = load_model(
+                student_search_results_path,
+                StudentSearchResults
+            )
+        except ValueError as e:
+            print(
+                f"It was not possible to parse search results file: {e}",
+                file=stderr
+            )
+            exit(2)
+
+        try:
+            dataset: RagDataset = load_model(
+                dataset_path,
+                RagDataset
+            )
+        except ValueError as e:
+            print(
+                f"It was not possible to parse dataset file: {e}"
+            )
+            exit(2)
+
+        total_score = float(0)
+        for i, question in enumerate(dataset.rag_questions):
+            search_result = student_search_results.search_results[i]
+            retrieved_sources = search_result.retrieved_sources
+            if len(question.sources) == 0 or len(retrieved_sources) == 0:
+                continue
+            matching_sources = [
+                source
+                for source in question.sources
+                if any([
+                    retrieved.overlaps(source)
+                    for retrieved in retrieved_sources
+                ])
+            ]
+            total_score += len(matching_sources) / len(question.sources)
+        total_score /= len(dataset.rag_questions)
+        print(f"Recall@k - {total_score:.2f}")
+
     def _retrieve_minimal_sources(
         self,
         query: str,
