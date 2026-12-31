@@ -21,10 +21,10 @@ class BM25Indexer(AbstractIndexer):
             for item in self._corpus
         ])
 
-    def _get_scores(self, query: str) -> list[Score]:
+    def _get_scores(self, query: str, k_candidates: int) -> list[Score]:
         tokens = tokenize(query)
         retriever = BM25.load(self.store_dir)
-        documents, scores = retriever.retrieve(tokens)
+        documents, scores = retriever.retrieve(tokens, k=k_candidates)
         return [
             Score(doc_id, scores[0][i])
             for i, doc_id in enumerate(documents[0])

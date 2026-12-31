@@ -33,7 +33,7 @@ class EmbeddingIndexer(AbstractIndexer):
             tokens
         )
 
-    def _get_scores(self, query: str) -> list[Score]:
+    def _get_scores(self, query: str, k_candidates: int) -> list[Score]:
         embeddings = np.load(
             f"{self.store_dir}/embeddings.npy"
         )
@@ -41,7 +41,7 @@ class EmbeddingIndexer(AbstractIndexer):
         scores = embeddings @ query_embedding
         return [
             Score(doc_id, score)
-            for doc_id, score in enumerate(scores)
+            for doc_id, score in enumerate(scores[:k_candidates])
         ]
 
     def _get_sources(self) -> list[MinimalSource]:

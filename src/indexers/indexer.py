@@ -55,7 +55,7 @@ class AbstractIndexer(ABC):
 
     def search(self, query: str, k: int) -> list[MinimalSource]:
         corpus_items = self._get_sources()
-        scores = self._get_scores(query)
+        scores = self._get_scores(query, k)
         sorted_scores = sorted(
             scores,
             key=lambda item: item.score,
@@ -75,7 +75,7 @@ class AbstractIndexer(ABC):
         ...
 
     @abstractmethod
-    def _get_scores(self, query: str) -> list[Score]:
+    def _get_scores(self, query: str, k_candidates: int) -> list[Score]:
         ...
 
     @abstractmethod
