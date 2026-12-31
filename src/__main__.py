@@ -148,8 +148,8 @@ class Program:
         query: str,
         k: int
     ) -> list[MinimalSource]:
-        dense_results = self._dense_indexer.search(query, k)
-        sparse_results = self._sparse_indexer.search(query, k)
+        dense_results = self._dense_indexer.search(query, k * 5)
+        sparse_results = self._sparse_indexer.search(query, k * 5)
         reranker = Rerank([dense_results, sparse_results])
         reranker.compute()
         return reranker.get_results()[:k]
