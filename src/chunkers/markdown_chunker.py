@@ -143,7 +143,7 @@ class MarkdownChunker:
         subtext = self._text[start_offset:subtext_end]
         lines = subtext.splitlines(keepends=True)
         simple_chunk_start: int = start_offset
-        simple_chunk_end: int = len(lines[0])
+        simple_chunk_end: int = start_offset + len(lines[0])
         for line in lines[1:]:
             line_len = len(line)
             chunk_size = simple_chunk_end - simple_chunk_start
