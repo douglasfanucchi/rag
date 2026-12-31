@@ -87,32 +87,27 @@ class TestChunkMarkdownFile:
             file.write_text(dedent(
                 """
                 # Title
-                This is a text that goes before the subsection.
-                It just have to be large enough so my test works as expected.
+                Any text into my first subsection.
 
                 ## Subsection
-                Here we have a subsection
+                This is a text that goes before the subsection.
+                It just have to be large enough so my test works as expected.
 
                 # Title 2
                 Another separated section
                 """
             ).strip())
+            text = file.read_text()
 
             chunker = MarkdownChunker(file, 120)
 
-            assert len(chunker.chunks) == 3
-            assert chunker.chunks[0].file == str(file)
-            assert chunker.chunks[0].start == 0
-            assert chunker.chunks[0].end == 119
-            assert chunker.chunks[0].size == 119
-            assert chunker.chunks[1].file == str(file)
-            assert chunker.chunks[1].start == 119
-            assert chunker.chunks[1].end == 160
-            assert chunker.chunks[1].size == 41
-            assert chunker.chunks[2].file == str(file)
-            assert chunker.chunks[2].start == 160
-            assert chunker.chunks[2].end == 195
-            assert chunker.chunks[2].size == 35
+            assert all([str(file) == c.file for c in chunker.chunks])
+            assert [text[c.start:c.end] for c in chunker.chunks] == [
+                "# Title\nAny text into my first subsection.\n\n",
+                "## Subsection\nThis is a text that goes before the subsection.\n",
+                "It just have to be large enough so my test works as expected.\n\n",
+                "# Title 2\nAnother separated section"
+            ]
 
     def test_should_break_line_into_word_chunks_when_it_overflows_max_chunk_size(
         self,
