@@ -4,16 +4,16 @@ import numpy as np
 
 
 @dataclass
-class _RerankScore:
+class _RankFusionScore:
     value: np.float32
 
 
 @dataclass
-class Rerank:
+class RankFusion:
     ranks: list[list[MinimalSource]]
 
     def __post_init__(self) -> None:
-        self._rank: dict[str, tuple[_RerankScore, MinimalSource]] = {}
+        self._rank: dict[str, tuple[_RankFusionScore, MinimalSource]] = {}
 
     def compute(self) -> None:
         for rank in self.ranks:
@@ -25,7 +25,7 @@ class Rerank:
                 )
                 if key not in self._rank:
                     self._rank[key] = (
-                        _RerankScore(np.float32(0)),
+                        _RankFusionScore(np.float32(0)),
                         source
                     )
                 self._rank[key][0].value += np.float32(1 / (60 + pos))
