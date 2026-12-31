@@ -150,9 +150,9 @@ class Program:
     ) -> list[MinimalSource]:
         dense_results = self._dense_indexer.search(query, k)
         sparse_results = self._sparse_indexer.search(query, k)
-        reranker = Rerank(dense_results, sparse_results)
+        reranker = Rerank([dense_results, sparse_results])
         reranker.compute()
-        return reranker.get_results()
+        return reranker.get_results()[:k]
 
 
 Fire(Program)
