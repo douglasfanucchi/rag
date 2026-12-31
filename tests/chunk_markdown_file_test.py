@@ -1,8 +1,6 @@
 from pathlib import Path
 from chunkers import MarkdownChunker
 from textwrap import dedent
-from operator import attrgetter
-
 
 class TestChunkMarkdownFile:
     def test_should_create_a_single_chunk_when_section_fits_into_max_chunk_size(
@@ -16,18 +14,15 @@ class TestChunkMarkdownFile:
             This is a simple section from a markdown file.
             """
         ).strip())
+        text = file.read_text()
 
         chunker = MarkdownChunker(file, 60)
-        start, end, size = attrgetter("start", "end", "size")(chunker.chunks[0])
 
-        assert start == 0
-        assert end == 54
-        assert size == 54
+        assert len(chunker.chunks) == 1
+        assert [text[c.start:c.end] for c in chunker.chunks] == [
+            "# Title\nThis is a simple section from a markdown file."
+        ]
         assert chunker.chunks[0].file == str(file)
-        assert file.read_text()[start:end] == dedent("""
-        # Title
-        This is a simple section from a markdown file.
-        """).strip()
 
     def test_should_create_two_different_chunks_when_two_sections_overflows_max_chunk_size(
         self,
@@ -43,18 +38,16 @@ class TestChunkMarkdownFile:
             This is another simple section from a markdown file.
             """
         ).strip())
+        text = file.read_text()
 
         chunker = MarkdownChunker(file, 70)
 
         assert len(chunker.chunks) == 2
-        assert chunker.chunks[0].file == str(file)
-        assert chunker.chunks[0].start == 0
-        assert chunker.chunks[0].end == 56
-        assert chunker.chunks[0].size == 56
-        assert chunker.chunks[1].file == str(file)
-        assert chunker.chunks[1].start == 56
-        assert chunker.chunks[1].end == 116
-        assert chunker.chunks[1].size == 60
+        assert [text[c.start:c.end] for c in chunker.chunks] == [
+            "# Title\nThis is a simple section from a markdown file.\n\n",
+            "# Title\nThis is another simple section from a markdown file."
+        ]
+        assert all([c.file == str(file) for c in chunker.chunks])
 
     def test_should_keep_two_different_sections_in_the_same_chunk_when_max_chunk_size_allows(
         self,
@@ -70,14 +63,15 @@ class TestChunkMarkdownFile:
             This is another simple section from a markdown file.
             """
         ).strip())
+        text = file.read_text()
 
         chunker = MarkdownChunker(file, 120)
 
         assert len(chunker.chunks) == 1
-        assert chunker.chunks[0].file == str(file)
-        assert chunker.chunks[0].start == 0
-        assert chunker.chunks[0].end == 116
-        assert chunker.chunks[0].size == 116
+        assert all([c.file == str(file) for c in chunker.chunks])
+        assert [text[c.start:c.end] for c in chunker.chunks] == [
+            "# Title\nThis is a simple section from a markdown file.\n\n# Title\nThis is another simple section from a markdown file."
+        ]
 
     def test_should_break_subsections_in_chunks_when_it_overflows_max_chunk_size(
             self,
@@ -120,26 +114,19 @@ class TestChunkMarkdownFile:
             Hello world.
             """
         ).strip())
+        text = file.read_text()
 
         chunker = MarkdownChunker(file, 7)
 
         assert len(chunker.chunks) == 4
-        assert chunker.chunks[0].file == str(file)
-        assert chunker.chunks[0].start == 0
-        assert chunker.chunks[0].end == 6
-        assert chunker.chunks[0].size == 6
-        assert chunker.chunks[1].file == str(file)
-        assert chunker.chunks[1].start == 6
-        assert chunker.chunks[1].end == 13
-        assert chunker.chunks[1].size == 7
-        assert chunker.chunks[2].file == str(file)
-        assert chunker.chunks[2].start == 13
-        assert chunker.chunks[2].end == 19
-        assert chunker.chunks[2].size == 6
-        assert chunker.chunks[3].file == str(file)
-        assert chunker.chunks[3].start == 19
-        assert chunker.chunks[3].end == 25
-        assert chunker.chunks[3].size == 6
+        assert all([c.file == str(file) for c in chunker.chunks])
+        assert [text[c.start:c.end] for c in chunker.chunks] == [
+            "Hello ",
+            "world.\n",
+            "Hello ",
+            "world."
+            ""
+        ]
 
     def test_should_chunk_file_with_only_one_big_section_that_overflows_max_chunk_size(
         self,
@@ -148,35 +135,30 @@ class TestChunkMarkdownFile:
         file = tmp_path / "file.md"
         file.write_text(dedent(
             """
-            # Lobe Chat
+# Lobe Chat
 
-            [Lobe Chat](https://github.com/lobehub/lobe-chat) is an open-source, modern-design ChatGPT/LLMs UI/Framework.
+[Lobe Chat](https://github.com/lobehub/lobe-chat) is an open-source, modern-design ChatGPT/LLMs UI/Framework.
 
-            Supports speech-synthesis, multi-modal, and extensible (function call) plugin system.
+Supports speech-synthesis, multi-modal, and extensible (function call) plugin system.
 
-            One-click FREE deployment of your private OpenAI ChatGPT/Claude/Gemini/Groq/Ollama chat application.
+One-click FREE deployment of your private OpenAI ChatGPT/Claude/Gemini/Groq/Ollama chat application.
 
-            It supports vLLM as a AI model provider to efficiently serve large language models.
+It supports vLLM as a AI model provider to efficiently serve large language models.
 
-            For details, see the tutorial [Using vLLM in LobeChat](https://lobehub.com/docs/usage/providers/vllm).
+For details, see the tutorial [Using vLLM in LobeChat](https://lobehub.com/docs/usage/providers/vllm).
             """
         ).strip())
+        text = file.read_text()
 
         chunker = MarkdownChunker(file, 200)
 
         assert len(chunker.chunks) == 3
-        assert chunker.chunks[0].file == str(file)
-        assert chunker.chunks[0].start == 0
-        assert chunker.chunks[0].end == 124
-        assert chunker.chunks[0].size == 124
-        assert chunker.chunks[1].file == str(file)
-        assert chunker.chunks[1].start == 124
-        assert chunker.chunks[1].end == 313
-        assert chunker.chunks[1].size == 189
-        assert chunker.chunks[2].file == str(file)
-        assert chunker.chunks[2].start == 313
-        assert chunker.chunks[2].end == 500
-        assert chunker.chunks[2].size == 187
+        assert all([c.file == str(file)] for c in chunker.chunks)
+        assert [text[c.start:c.end] for c in chunker.chunks] == [
+            "# Lobe Chat\n\n[Lobe Chat](https://github.com/lobehub/lobe-chat) is an open-source, modern-design ChatGPT/LLMs UI/Framework.\n\n",
+            "Supports speech-synthesis, multi-modal, and extensible (function call) plugin system.\n\nOne-click FREE deployment of your private OpenAI ChatGPT/Claude/Gemini/Groq/Ollama chat application.\n\n",
+            "It supports vLLM as a AI model provider to efficiently serve large language models.\n\nFor details, see the tutorial [Using vLLM in LobeChat](https://lobehub.com/docs/usage/providers/vllm)."
+        ]
 
     def test_should_not_split_subsection_when_it_is_not_needed(
         self,
@@ -193,15 +175,13 @@ class TestChunkMarkdownFile:
             Lorem ipsum dolor sit amet.
             """
         ).strip())
+        text = file.read_text()
 
         chunker = MarkdownChunker(file, 105)
 
         assert len(chunker.chunks) == 2
-        assert chunker.chunks[0].file == str(file)
-        assert chunker.chunks[0].start == 0
-        assert chunker.chunks[0].end == 9
-        assert chunker.chunks[0].size == 9
-        assert chunker.chunks[1].file == str(file)
-        assert chunker.chunks[1].start == 9
-        assert chunker.chunks[1].end == 112
-        assert chunker.chunks[1].size == 103
+        assert all([c.file == str(file) for c in chunker.chunks])
+        assert [text[c.start:c.end] for c in chunker.chunks] == [
+            "# Title\n\n",
+            "## Subsection\n\nA simple text for our subsection just to have stuff to test.\nLorem ipsum dolor sit amet."
+        ]
