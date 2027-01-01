@@ -19,7 +19,9 @@ class Program:
     def index(self, max_chunk_size: int = 2000) -> None:
         root = Path("data/raw")
         python_files = root.rglob("*.py")
-        doc_files = root.rglob("*.md")
+        doc_files = [
+            f for f in root.rglob("*") if f.suffix in {".md", ".txt"}
+        ]
 
         for file in python_files:
             try:
