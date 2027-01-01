@@ -44,6 +44,9 @@ class Program:
         print("Corpus was indexed.")
 
     def search(self, query: str, k: int = 5) -> None:
+        if k < 0:
+            print("Error: k must be a positive number.", file=stderr)
+            exit(2)
         results = self._retrieve_minimal_sources(query, k)
         for result in results:
             start = result.first_character_index
@@ -58,6 +61,9 @@ class Program:
         k: int,
         save_directory: str
     ) -> None:
+        if k < 0:
+            print("Error: k must be a positive number.", file=stderr)
+            exit(2)
         try:
             dataset: RagDataset = load_model(dataset_path, RagDataset)
         except ValueError as e:
