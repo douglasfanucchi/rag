@@ -42,7 +42,10 @@ class AbstractIndexer(ABC):
                 CorpusItem(
                     self._doc_id,
                     file_path,
-                    content[chunk.start:chunk.end],
+                    (
+                        f"file: {str(file)}\n\n"
+                        f"{content[chunk.start:chunk.end]}"
+                    ),
                     chunk.start,
                     chunk.end
                 )
