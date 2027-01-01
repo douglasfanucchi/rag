@@ -40,8 +40,8 @@ class EmbeddingIndexer(AbstractIndexer):
         query_embedding = self._model.encode(query)
         scores = embeddings @ query_embedding
         return [
-            Score(doc_id, score)
-            for doc_id, score in enumerate(scores[:k_candidates])
+            Score(doc_id, scores[doc_id])
+            for doc_id in np.argsort(-scores)[:k_candidates]
         ]
 
     def _get_sources(self) -> list[MinimalSource]:
