@@ -18,6 +18,7 @@ class EmbeddingIndexer(AbstractIndexer):
         except OSError:
             # Not cached yet: download it once.
             self._model = SentenceTransformer(model_name)
+        self._model.max_seq_length = 512
 
     def _tokenize(self) -> Any:
         tokens = self._model.encode(
