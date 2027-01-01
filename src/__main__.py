@@ -43,11 +43,11 @@ class Program:
         self._dense_indexer.index()
         print("Corpus was indexed.")
 
-    def search(self, query: str, k: int = 5) -> None:
+    def search(self, query: str, k: int = 5, hybrid: bool = False) -> None:
         if k < 0:
             print("Error: k must be a positive number.", file=stderr)
             exit(2)
-        results = self._retrieve_minimal_sources(query, k)
+        results = self._retrieve_minimal_sources(query, k, hybrid)
         for result in results:
             start = result.first_character_index
             end = result.last_character_index
@@ -59,7 +59,8 @@ class Program:
         self,
         dataset_path: str,
         k: int,
-        save_directory: str
+        save_directory: str,
+        hybrid: bool = False
     ) -> None:
         if k < 0:
             print("Error: k must be a positive number.", file=stderr)
@@ -80,7 +81,8 @@ class Program:
                 question=question.question,
                 retrieved_sources=self._retrieve_minimal_sources(
                     question.question,
-                    k=k
+                    k=k,
+                    hybrid=hybrid
                 )
             )
             student_search_results.search_results.append(search_result)
@@ -154,10 +156,13 @@ class Program:
     def _retrieve_minimal_sources(
         self,
         query: str,
-        k: int
+        k: int,
+        hybrid: bool
     ) -> list[MinimalSource]:
-        dense_results = self._dense_indexer.search(query, k * 5)
         sparse_results = self._sparse_indexer.search(query, k * 5)
+        if not hybrid:
+            return sparse_results[:k]
+        dense_results = self._dense_indexer.search(query, k * 5)
         reranker = RankFusion([dense_results, sparse_results])
         reranker.compute()
         return reranker.get_results()[:k]
