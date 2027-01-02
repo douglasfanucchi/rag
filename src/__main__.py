@@ -9,6 +9,7 @@ from .data_models import (
 )
 from sys import stderr, exit
 from tqdm import tqdm
+from .answer_llm import AnswerLLM
 
 
 class Program:
@@ -107,6 +108,18 @@ class Program:
             )
         print("Finished")
 
+    def answer(self, query: str, k: int, hybrid: bool = False) -> None:
+        sources = self._retrieve_minimal_sources(
+            query,
+            k,
+            hybrid
+        )
+        if not sources:
+            print("There is no source available to answer that question.")
+        llm = AnswerLLM()
+        print("Generating answer...")
+        print(llm.answer(query, sources))
+
     def evaluate(
         self,
         student_search_results_path: str,
@@ -159,10 +172,10 @@ class Program:
         k: int,
         hybrid: bool
     ) -> list[MinimalSource]:
-        sparse_results = self._sparse_indexer.search(query, k * 5)
+        sparse_results = self._sparse_indexer.search(query, k)
         if not hybrid:
             return sparse_results[:k]
-        dense_results = self._dense_indexer.search(query, k * 5)
+        dense_results = self._dense_indexer.search(query, k)
         reranker = RankFusion([dense_results, sparse_results])
         reranker.compute()
         return reranker.get_results()[:k]
