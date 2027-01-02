@@ -9,6 +9,7 @@ dependencies = [
     "pydantic>=2.14.4",
     "sentence-transformers>=6.3.0",
     "tqdm>=4.70.2",
+    "llm-sdk",
 ]
 
 [dependency-groups]
@@ -19,3 +20,6 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+llm_sdk = { path = "./llm_sdk", editable = true }
